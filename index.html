@@ -1129,6 +1129,31 @@ tr.r1 .rank-bar i { background: linear-gradient(90deg, var(--oro-vivo), var(--or
 tr.r1 td { background: rgba(240,200,64,.08); }
 tr.r1 .rank-valor { color: var(--oro); font-size: 1.05rem; }
 
+/* Próxima edición */
+.prox-card { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: linear-gradient(135deg, #2a2208, #4a3a0c 55%, var(--oro)); color: white; border-radius: 18px; padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 10px 30px rgba(200,150,12,.25); }
+.prox-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+.prox-card .ue-meta { color: var(--oro-vivo); }
+.prox-txt { flex: 1; min-width: 180px; }
+.prox-sub { font-family: 'Barlow Condensed', sans-serif; font-size: .9rem; color: rgba(255,255,255,.75); margin-top: 2px; }
+.prox-num { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.45rem; letter-spacing: -.02em; color: var(--oro-vivo); width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; border: 2px solid rgba(240,200,64,.6); flex: none; }
+.prox-num.grande { width: 96px; height: 96px; font-size: 1.9rem; background: var(--verde); }
+.prox-hero .badge-estado { display: inline-block; padding: 4px 12px; border-radius: 999px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.prox-hero { display: flex; align-items: center; gap: 22px; background: white; border-radius: 18px; box-shadow: var(--sombra-suave); padding: 24px; margin-bottom: 16px; }
+.prox-hero h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--verde); margin: 8px 0 2px; }
+.prox-hero p { font-family: 'Barlow Condensed', sans-serif; color: var(--gris); font-size: 1rem; }
+.pasos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.paso { display: flex; align-items: center; gap: 8px; background: white; border-radius: 999px; padding: 6px 14px 6px 6px; box-shadow: var(--sombra-suave); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .88rem; color: var(--gris); }
+.paso span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--gris-claro); font-size: .78rem; }
+.paso.ok { color: var(--verde); }
+.paso.ok span { background: var(--verde); color: var(--oro-vivo); }
+.enjuego { padding: 6px 20px 10px; background: white; }
+.enjuego-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--gris-claro); }
+.enjuego-item:last-child { border-bottom: none; }
+.enjuego-item .ic { font-size: 1.5rem; width: 34px; text-align: center; flex: none; }
+.enjuego-item .t { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--oro); margin-bottom: 3px; }
+.enjuego-item .x { font-size: .95rem; line-height: 1.45; }
+.enjuego-item strong { color: var(--verde); }
+
 /* Pie */
 .pie { text-align: center; padding: 36px 20px 8px; font-family: 'Barlow Condensed', sans-serif; font-size: .8rem; color: var(--gris); letter-spacing: .05em; }
 .pie img { width: 36px; opacity: .7; display: block; margin: 0 auto 8px; }
@@ -1195,6 +1220,16 @@ tr.r1 .rank-valor { color: var(--oro); font-size: 1.05rem; }
   .home-card { padding: 18px 16px; }
   .home-h { font-size: 1.35rem; }
   .camp { flex-basis: 132px; }
+  .prox-card { padding: 14px 16px; gap: 12px; }
+  .prox-card .prox-num { width: 54px; height: 54px; font-size: 1.1rem; }
+  .prox-card h3 { font-size: 1.1rem; }
+  .prox-card .btn { width: 100%; justify-content: center; }
+  .prox-hero { padding: 18px; gap: 14px; }
+  .prox-num.grande { width: 70px; height: 70px; font-size: 1.4rem; }
+  .prox-hero h3 { font-size: 1.5rem; }
+  .pasos { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px 16px; padding: 2px 14px 8px; scrollbar-width: none; }
+  .paso { flex: none; }
+  .enjuego { padding: 4px 14px 8px; }
 
   /* Años: una sola fila deslizable */
   .year-timeline { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px 20px; padding: 4px 14px 10px; scroll-behavior: smooth; }
@@ -1320,7 +1355,7 @@ tr.r1 .rank-valor { color: var(--oro); font-size: 1.05rem; }
 
   <div class="pie">
     <img src="logo-192.png" alt="">
-    Rizkider Cup · versión v4.0 — XXI edición (2026): NachEle's 13.5 – 10.5 Serch's · actualizado 12-dic
+    Rizkider Cup · versión v4.1 — XXI edición (2026): NachEle's 13.5 – 10.5 Serch's · próxima: XXII (2027) · actualizado 12-dic
   </div>
 </main>
 
@@ -1519,17 +1554,20 @@ function buildHome() {
   const totalPartidos = D.individuales.length + D.parejas.length;
   const ultima = ultimaEdicionJugada();
 
-  // Edición en curso (si la hay): aviso destacado
+  // Próxima edición (si la hay): aviso destacado
   const edFutura = D.ediciones.find(e => e.estado === 'futura');
   if (edFutura) {
+    const hayEquipos = edFutura.equipoA && edFutura.equipoB;
     const ctaDiv = document.createElement('div');
-    ctaDiv.className = 'ue-card';
+    ctaDiv.className = 'prox-card';
     ctaDiv.innerHTML = `
-      <div class="ue-top">
-        <div><div class="ue-meta">⛳ Próxima edición · ${romano(edFutura.edicion)}</div>
-        <h3>${edFutura.equipoA.nombre} vs ${edFutura.equipoB.nombre}</h3></div>
-        <button class="btn btn-oro" onclick="verEdicion(${edFutura.edicion})">Ver previa →</button>
-      </div>`;
+      <div class="prox-num">${romano(edFutura.edicion)}</div>
+      <div class="prox-txt">
+        <div class="ue-meta">⛳ Próxima edición · ${edFutura.año}</div>
+        <h3>${hayEquipos ? `${edFutura.equipoA.nombre} vs ${edFutura.equipoB.nombre}` : 'Equipos por confirmar'}</h3>
+        <div class="prox-sub">${fmtFechas(edFutura) || 'Fecha por confirmar'} · ${edFutura.campo1 || 'Izki'}</div>
+      </div>
+      <button class="btn btn-oro" onclick="verEdicion(${edFutura.edicion})">${hayEquipos ? 'Ver previa' : 'Lo que está en juego'} →</button>`;
     document.getElementById('home-ultima').before(ctaDiv);
   }
 
@@ -1697,7 +1735,94 @@ function renderEdicionHistorica(e) {
   det.classList.add('visible');
 }
 
+function buildEnJuego(e) {
+  const pstats = computePlayerStats();
+  const todos = Object.values(pstats).filter(s => s.ryders > 0);
+  const MAX_PTS = 2; // en una edición se juegan dos partidos: 2 puntos como máximo
+  const lista = arr => arr.length === 1 ? `<strong>${arr[0].mote}</strong>`
+    : arr.slice(0,-1).map(s => `<strong>${s.mote}</strong>`).join(', ') + ' y ' + `<strong>${arr[arr.length-1].mote}</strong>`;
+  const items = [];
+
+  // Defensor del título
+  const ult = ultimaEdicionJugada();
+  if (ult) {
+    const st = computeEdicionStats(ult.edicion);
+    if (st.totalA !== st.totalB) {
+      const gan = st.totalA > st.totalB ? ult.equipoA : ult.equipoB;
+      const per = st.totalA > st.totalB ? ult.equipoB : ult.equipoA;
+      items.push(['🏆', 'Defensor del título', `<strong>${gan.nombre}</strong> ganó la ${romano(ult.edicion)} edición por ${fmtPts(Math.max(st.totalA, st.totalB))}–${fmtPts(Math.min(st.totalA, st.totalB))}. ${per.nombre} buscará la revancha.`]);
+    }
+  }
+
+  // Récord de copas
+  const porCopas = [...todos].sort((a,b) => b.copas - a.copas);
+  const maxC = porCopas[0].copas;
+  const lideresC = porCopas.filter(s => s.copas === maxC);
+  const cercaC = porCopas.filter(s => s.copas === maxC - 1);
+  items.push(['🥇', 'Récord de copas', `${lista(lideresC)} ${lideresC.length > 1 ? 'comparten' : 'tiene'} el récord con <strong>${maxC} copas</strong>.` +
+    (cercaC.length ? ` ${lista(cercaC)}, con ${maxC - 1}, ${cercaC.length > 1 ? 'pueden igualarlo' : 'puede igualarlo'} si su equipo gana y el de ${lideresC.length > 1 ? 'los líderes' : lideresC[0].mote} no.` : '')]);
+
+  // Récord de puntos
+  const porPts = [...todos].sort((a,b) => b.pts - a.pts);
+  const lider = porPts[0];
+  const perseg = porPts.slice(1).filter(s => lider.pts - s.pts <= MAX_PTS);
+  items.push(['🎯', 'Máximo anotador', `<strong>${lider.mote}</strong> lidera con <strong>${fmtPts(lider.pts)} puntos</strong>.` +
+    (perseg.length ? ` ${lista(perseg)} ${perseg.length > 1 ? 'están' : 'está'} a 2 puntos o menos y ${perseg.length > 1 ? 'podrían alcanzarle' : 'podría alcanzarle'} en una sola edición.`
+      : ` Nadie puede alcanzarle este año: el segundo, ${porPts[1].mote}, está a ${fmtPts(lider.pts - porPts[1].pts)} y en una edición se suman 2 como mucho.`)]);
+
+  // Hitos de ediciones y partidos
+  const maxE = Math.max(...todos.map(s => s.ediciones));
+  const vetE = todos.filter(s => s.ediciones === maxE);
+  items.push(['📅', 'Veteranía', `${lista(vetE)} ${vetE.length > 1 ? 'llevan' : 'lleva'} <strong>${maxE} ediciones</strong>. Si ${vetE.length > 1 ? 'juegan' : 'juega'}, ${vetE.length > 1 ? 'serán los primeros' : 'será el primero'} en llegar a ${maxE + 1}.`]);
+  const hitoP = s => Math.ceil((s.ryders + 1) / 10) * 10;
+  const candP = todos.filter(s => hitoP(s) - s.ryders <= 2 && hitoP(s) >= 40).sort((a,b) => b.ryders - a.ryders);
+  if (candP.length) {
+    const hito = hitoP(candP[0]);
+    const c = candP.filter(s => hitoP(s) === hito);
+    items.push(['⛳', `Camino de los ${hito} partidos`, `${lista(c)} ${c.length > 1 ? 'pueden ser los primeros' : 'puede ser el primero'} en llegar a <strong>${hito} partidos</strong> jugados en la Cup.`]);
+  }
+
+  // El clásico
+  let v = 0, dd = 0, em = 0;
+  D.ediciones.filter(x => x.jugada && x.equipoA && x.equipoB).forEach(x => {
+    const st = computeEdicionStats(x.edicion);
+    const esA = /serch/i.test(x.equipoA.nombre), esB = /serch/i.test(x.equipoB.nombre);
+    if (!esA && !esB) return;
+    const mio = esA ? st.totalA : st.totalB, suyo = esA ? st.totalB : st.totalA;
+    mio > suyo ? v++ : mio < suyo ? dd++ : em++;
+  });
+  items.push(['⚔️', 'El clásico', `Serch's Team contra el resto va <strong>${v}–${em}–${dd}</strong> (victorias, empates y derrotas). ` +
+    (v - dd === 1 ? 'Una derrota más y quedaría igualado.' : v > dd ? `Le saca ${v - dd} de ventaja al resto.` : v === dd ? 'Está igualado.' : `El resto le saca ${dd - v}.`)]);
+
+  return `
+    <div class="jornada-section">
+      <div class="jornada-header"><div class="jornada-titulo">Lo que está en juego</div></div>
+      <div class="enjuego">${items.map(([ic, t, txt]) => `<div class="enjuego-item"><div class="ic">${ic}</div><div><div class="t">${t}</div><div class="x">${txt}</div></div></div>`).join('')}</div>
+    </div>`;
+}
+
+function renderPreviaSinEquipos(e) {
+  const pasos = [
+    ['Fecha', !!e.fecha1], ['Capitanes', !!(e.equipoA?.capitan)], ['Equipos', !!(e.equipoA?.plantilla)],
+    ['Emparejamientos', !!(e.partidosParejas?.length)], ['Resultados', false]
+  ];
+  const det = document.getElementById('edicion-detalle');
+  det.innerHTML = `
+    <div class="prox-hero">
+      <div class="prox-num grande">${romano(e.edicion)}</div>
+      <div>
+        <span class="badge-estado badge-futura">⛳ Próxima edición</span>
+        <h3>Rizkider Cup ${e.año}</h3>
+        <p>${fmtFechas(e) || 'Fecha por confirmar'} · ${e.campo1 || 'Izki'} · Equipos por confirmar</p>
+      </div>
+    </div>
+    <div class="pasos">${pasos.map(([n, ok], i) => `<div class="paso ${ok ? 'ok' : ''}"><span>${ok ? '✓' : i + 1}</span>${n}</div>`).join('')}</div>
+    ${buildEnJuego(e)}`;
+  det.classList.add('visible');
+}
+
 function renderEdicionPrevia(e) {
+  if (!e.equipoA || !e.equipoB) return renderPreviaSinEquipos(e);
   const pstats = computePlayerStats();
 
   function jugadorRow(p) {
@@ -1779,6 +1904,7 @@ function renderEdicionPrevia(e) {
 
     ${tieneEnfrentamientos ? buildEnfrentamientosHTML(e) : ''}
     ${tieneIndividuales ? buildIndividualesHTML(e) : ''}
+    ${!tieneEnfrentamientos ? buildEnJuego(e) : ''}
 
     <div class="jornada-section">
       <div class="jornada-header"><div class="jornada-titulo">Curiosidades del campo</div></div>
@@ -1807,7 +1933,7 @@ function renderEdicionPrevia(e) {
 
 function buildEnfrentamientosHTML(e) {
   // ── Rating v2: shrinkage bayesiano + forma reciente ──
-  const EDIC_REC = new Set([18,19,20]);
+  const EDIC_REC = new Set(D.ediciones.filter(x => x.jugada && D.individuales.some(r => r.edicion === x.edicion)).slice(-3).map(x => x.edicion));
   const K=10, KR=5;
   const ps2 = {};
   D.jugadores.forEach(j => { ps2[j.num] = {r:0,g:0,e:0,pts:0,rr:0,gr:0,er:0,ptsr:0}; });
@@ -1951,7 +2077,7 @@ function buildEnfrentamientosHTML(e) {
 
 function buildIndividualesHTML(e) {
   // ── Rating v2: shrinkage bayesiano + forma reciente (mismo criterio que parejas) ──
-  const EDIC_REC = new Set([18,19,20]);
+  const EDIC_REC = new Set(D.ediciones.filter(x => x.jugada && D.individuales.some(r => r.edicion === x.edicion)).slice(-3).map(x => x.edicion));
   const K=10, KR=5;
   const ps2 = {};
   D.jugadores.forEach(j => { ps2[j.num] = {r:0,g:0,e:0,pts:0,rr:0,gr:0,er:0,ptsr:0}; });
